@@ -34,7 +34,7 @@ Parameter details and response notes for every tool in this skill. All facts mat
 
 ## `search_listings(...)`
 
-- Location: pass either `location` (city, ZIP or neighborhood string) or `bbox` (`"west,south,east,north"` decimal degrees). At least one is required.
+- Location: `bbox` (`"west,south,east,north"` decimal degrees) is required. `location` is only a label.
 - `status`: `for_sale` | `for_rent` | `sold` (lowercase, default `for_sale`).
 - Numeric filters: `price_min`, `price_max`, `beds_min`, `beds_max`, `baths_min`, `baths_max`, `sqft_min`, `sqft_max`, `year_built_min`, `year_built_max` (integers).
 - `home_types`: comma-separated subset of `house`, `condo`, `townhouse`, `multi_family`, `manufactured`, `lot`, `apartment`.

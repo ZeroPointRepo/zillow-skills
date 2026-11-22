@@ -1,7 +1,7 @@
 ---
 name: zillow-full
-version: 1.1.0
-description: Complete Zillow property data toolkit via the zillapi API. Looks up any US property by address, zillow.com URL or zpid and returns price, Zestimate, rent Zestimate, photos, schools, taxes, price history and listing agent contact; also searches for sale, for rent and sold listings by location and filters. Use when the user asks about a specific US property, home values, Zestimates, real estate listings, rentals, comps or housing data, or pastes a zillow.com link and asks about it. Do not use when an address appears incidentally (signatures, unrelated documents) or the conversation is abstract real estate talk with no specific property or search request.
+version: 1.1.1
+description: Complete Zillow property data toolkit via the zillapi API. Looks up any US property by address, zillow.com URL or zpid and returns price, Zestimate, rent Zestimate, photos, schools, taxes, price history and listing agent contact; also searches for sale, for rent and sold listings by bounding box and filters. Use when the user asks about a specific US property, home values, Zestimates, real estate listings, rentals, comps or housing data, or pastes a zillow.com link and asks about it. Do not use when an address appears incidentally (signatures, unrelated documents) or the conversation is abstract real estate talk with no specific property or search request.
 license: MIT-0
 author: Zero Point Studio
 homepage: https://zillapi.com
@@ -36,7 +36,7 @@ Nine tools over the Zillapi REST API. Every call consumes credits, so fire only 
 | `lookup_property_by_url` | 1 | Full record from a pasted `zillow.com/homedetails/...` link |
 | `lookup_property_by_zpid` | 1 | Full record when the zpid is already known |
 | `get_zestimate` | 1 | Just the Zestimate, rent Zestimate, tax assessed value, last sold price |
-| `search_listings` | 1 per result | For sale, for rent or sold listings by location or bbox plus filters |
+| `search_listings` | 1 per result | For sale, for rent or sold listings by bbox plus filters |
 | `get_price_history` | 1 | List price changes, sale prices, withdrawals |
 | `get_property_photos` | 1 | Photo gallery (responsive image URLs) |
 | `get_property_schools` | 1 | Assigned schools with GreatSchools ratings |
@@ -60,9 +60,9 @@ Free key at <https://zillapi.com/signup/>: 100 credits, no card required. Plans 
 
 Every function returns a Python dict, never raises:
 
-- `{"error": "auth", ...}`: `ZILLAPI_KEY` missing or invalid
+- `{"error": "auth", ...}`: `ZILLAPI_KEY` missing (an invalid key returns `HTTP 401`)
 - `{"error": "HTTP 404", ...}`: property not found
-- `{"error": "HTTP 422", ...}`: bad parameter values
+- `{"error": "HTTP 400", ...}`: bad parameter values
 - `{"error": "HTTP 429", ...}`: rate limited, back off and retry
 - `{"error": "network", ...}`: DNS or connection failure
 

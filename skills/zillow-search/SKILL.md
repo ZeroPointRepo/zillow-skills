@@ -1,7 +1,7 @@
 ---
 name: zillow-search
-version: 1.1.0
-description: Searches US property listings for sale, for rent or sold via the zillapi API, filtered by location or bounding box, price, beds, baths, square footage, year built, home type and days on Zillow. Use when the user asks to find homes, condos, apartments, rentals, sold comparables or listings matching criteria in a city, ZIP or area. Do not use for a single known property (zillow-full covers lookups) or when a location appears incidentally. Each returned listing costs one credit, so keep max_items tight.
+version: 1.1.1
+description: Searches US property listings for sale, for rent or sold via the zillapi API, filtered by bounding box, price, beds, baths, square footage, year built, home type and days on Zillow. Use when the user asks to find homes, condos, apartments, rentals, sold comparables or listings matching criteria in a city, ZIP or area. Do not use for a single known property (zillow-full covers lookups) or when a location appears incidentally. Each returned listing costs one credit, so keep max_items tight.
 license: MIT-0
 author: Zero Point Studio
 homepage: https://zillapi.com
@@ -33,7 +33,7 @@ For one known property use [zillow-full](https://github.com/ZeroPointRepo/zillow
 
 ### `search_listings` (1 credit per result, up to 50)
 
-Pass either `location` or `bbox` (at least one required):
+Pass `bbox` (required). `location` is only a label:
 
 - `location`: city, ZIP or neighborhood string (`"Austin, TX"`, `"78704"`, `"Brooklyn, NY"`)
 - `bbox`: `"west,south,east,north"` in decimal degrees
@@ -64,8 +64,8 @@ Free key at <https://zillapi.com/signup/>: 100 credits, no card required. Plans 
 
 The handler returns dicts, never raises:
 
-- `{"error": "auth", ...}`: `ZILLAPI_KEY` missing or invalid
-- `{"error": "HTTP 422", ...}`: bad filter values, check the parameter list above
+- `{"error": "auth", ...}`: `ZILLAPI_KEY` missing (an invalid key returns `HTTP 401`)
+- `{"error": "HTTP 400", ...}`: bad filter values, check the parameter list above
 - `{"error": "HTTP 429", ...}`: rate limited, back off and retry
 - `{"error": "network", ...}`: DNS or connection failure
 

@@ -13,8 +13,8 @@ import urllib.parse
 import urllib.request
 
 API_BASE = "https://api.zillapi.com/v1"
-USER_AGENT = "zillow-skills/1.1.0 (+https://github.com/ZeroPointRepo/zillow-skills)"
-TIMEOUT_SECONDS = 30
+USER_AGENT = "zillow-skills/1.1.1 (+https://github.com/ZeroPointRepo/zillow-skills)"
+TIMEOUT_SECONDS = 90
 
 
 def _key():
@@ -151,12 +151,14 @@ def search_listings(
     """
     Search active listings.
 
-    Pass either `location` (city, ZIP, neighborhood string) OR `bbox`
-    ("west,south,east,north" decimal degrees). status: for_sale | for_rent | sold.
+    Pass `bbox` (required, "west,south,east,north" decimal degrees);
+    `location` is only a label. status: for_sale | for_rent | sold.
     home_types: comma-separated subset of {house, condo, townhouse, multi_family,
     manufactured, lot, apartment}. days_on_zillow: one of "1","7","14","30","90",
     "6m","12m","24m","36m". max_items capped at 50 per call.
     """
+    if not bbox:
+        return {"error": "invalid_argument", "detail": "Provide bbox (west,south,east,north)"}
     return _request(
         "GET",
         "/listings",

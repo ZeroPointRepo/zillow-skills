@@ -1,6 +1,6 @@
 ---
 name: zillow-zestimate
-version: 1.1.0
+version: 1.1.1
 description: Looks up the Zillow Zestimate, rent Zestimate, tax assessed value and last sold price of a US property via the zillapi API. Use when the user asks what a home is worth, its Zestimate, rental estimate, valuation or price anchor, giving an address, zpid or zillow.com link. Do not use for listing searches, photos or school data (zillow-full covers those), or when an address merely appears in passing without a valuation request.
 license: MIT-0
 author: Zero Point Studio
@@ -63,7 +63,7 @@ Free key at <https://zillapi.com/signup/>: 100 credits, no card required. Plans 
 
 The handler returns dicts, never raises:
 
-- `{"error": "auth", ...}`: `ZILLAPI_KEY` missing or invalid
+- `{"error": "auth", ...}`: `ZILLAPI_KEY` missing (an invalid key returns `HTTP 401`)
 - `{"error": "HTTP 404", ...}`: property not found
 - `{"error": "HTTP 429", ...}`: rate limited, back off and retry
 - `{"error": "network", ...}`: DNS or connection failure

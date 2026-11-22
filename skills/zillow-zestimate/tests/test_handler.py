@@ -67,5 +67,14 @@ class TestEndpoint(unittest.TestCase):
         self.assertIn("zillow-skills", req.headers["User-agent"])
 
 
+class TestTimeout(unittest.TestCase):
+    @patch("handler.urllib.request.urlopen")
+    def test_request_waits_90_seconds(self, mock_urlopen):
+        mock_urlopen.return_value = _mock_response(b'{"data": {}}')
+        with patch.dict(os.environ, {"ZILLAPI_KEY": "zk_test"}):
+            handler.get_zestimate(zpid="42")
+        self.assertEqual(mock_urlopen.call_args[1]["timeout"], 90)
+
+
 if __name__ == "__main__":
     unittest.main()

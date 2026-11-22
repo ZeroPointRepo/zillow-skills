@@ -1,6 +1,6 @@
 {
   "name": "zillow-skills",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Agent skills for U.S. property data via Zillapi.com",
   "author": "Zero Point Studio",
   "homepage": "https://zillapi.com",
@@ -20,7 +20,7 @@
     {
       "name": "zillow-search",
       "path": "skills/zillow-search",
-      "description": "Search U.S. property listings by location or bounding box, price, beds, baths, and home type."
+      "description": "Search U.S. property listings by bounding box, price, beds, baths, and home type."
     }
   ]
 }
