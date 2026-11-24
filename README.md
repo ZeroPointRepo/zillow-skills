@@ -1,12 +1,12 @@
-![Zillapi Zillow Agent Skills](assets/zillapi-agent-skill.jpg)
+![ZillAPI Zillow Agent Skills](assets/zillapi-agent-skill.jpg)
 
-# Zillow Skills: Property Data, Zestimates & Listings for AI Agents
+# ZillAPI Zillow Skills: Property Data, Zestimates & Listings for AI Agents
 
 Zillow Skills let your AI agent **run comps, pull Zestimates, and scan for-sale, sold & rental listings** across 160M+ U.S. homes, plus photos, taxes, schools, and full price history, just by asking. No code required.
 
-Zillapi is an independent service for Zillow-sourced data, not affiliated with, endorsed by, or sponsored by Zillow.
+[ZillAPI](https://zillapi.com/) is an independent service for Zillow-sourced data, not affiliated with, endorsed by, or sponsored by Zillow.
 
-Free to use: [grab a key](https://zillapi.com/signup/) (100 credits, no card required) and you're calling Zillow data from Claude, ChatGPT, OpenClaw, Hermes Agent, or your own agent loop in under two minutes.
+[Get an API key](https://zillapi.com/signup/) and you're calling Zillow data from Claude, ChatGPT, OpenClaw, Hermes Agent, or your own agent loop. Plans: [zillapi.com/pricing](https://zillapi.com/pricing/).
 
 Pure Python standard library. No dependencies. MIT-0 licensed.
 
